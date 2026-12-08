@@ -12,6 +12,8 @@ export type Project = {
   images: ProjectImage[]; // empty array => a clearly marked placeholder is shown
   links: { demo?: string; github?: string }; // missing links are hidden in the UI
   featured: boolean;
+  /** true => no thumbnail/placeholder anywhere (compact text-only card, no media in the modal). */
+  hideMedia?: boolean;
   period?: string;
   /** Modal write-up. Use "TODO: ..." for anything not yet supplied. */
   writeup?: { problem: string; built: string[]; outcome: string };

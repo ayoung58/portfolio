@@ -11,17 +11,31 @@ import { Button } from "@/components/ui/button";
 
 const isTodo = (s: string) => s.startsWith("TODO");
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+function Block({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="mt-7">
-      <h3 className="mb-2 font-mono text-xs uppercase tracking-widest text-accent-text">{title}</h3>
+      <h3 className="mb-2 font-mono text-xs uppercase tracking-widest text-accent-text">
+        {title}
+      </h3>
       {children}
     </section>
   );
 }
 
 function Text({ children }: { children: string }) {
-  return <p className={isTodo(children) ? "italic text-muted" : "text-foreground/90"}>{children}</p>;
+  return (
+    <p
+      className={isTodo(children) ? "italic text-muted" : "text-foreground/90"}
+    >
+      {children}
+    </p>
+  );
 }
 
 /** Radix Dialog gives us focus trap, Esc to close, scroll lock and aria wiring; Framer Motion animates it. */
@@ -75,22 +89,38 @@ export function ProjectModal({
                     </Button>
                   </Dialog.Close>
 
-                  <div className="space-y-px">
-                    {(project.images.length ? project.images : [null]).map((img, i) => (
-                      <ProjectMedia
-                        key={img?.src ?? "placeholder"}
-                        project={{ ...project, images: img ? [img] : [] }}
-                        priority={i === 0}
-                        sizes="(min-width: 768px) 768px, 100vw"
-                        className="aspect-[16/9] sm:aspect-[2/1]"
-                      />
-                    ))}
-                  </div>
+                  {!project.hideMedia && (
+                    <div className="space-y-px">
+                      {(project.images.length ? project.images : [null]).map(
+                        (img, i) => (
+                          <ProjectMedia
+                            key={img?.src ?? "placeholder"}
+                            project={{ ...project, images: img ? [img] : [] }}
+                            priority={i === 0}
+                            sizes="(min-width: 768px) 768px, 100vw"
+                            className="aspect-[16/9] sm:aspect-[2/1]"
+                          />
+                        ),
+                      )}
+                    </div>
+                  )}
 
-                  <div className="p-6 sm:p-9">
-                    <ul aria-label="Categories" className="mb-3 flex flex-wrap gap-2">
+                  <div
+                    className={
+                      project.hideMedia
+                        ? "p-6 pt-14 sm:p-9 sm:pt-14"
+                        : "p-6 sm:p-9"
+                    }
+                  >
+                    <ul
+                      aria-label="Categories"
+                      className="mb-3 flex flex-wrap gap-2"
+                    >
                       {project.tags.map((t) => (
-                        <li key={t} className="rounded-full border border-border px-2.5 py-0.5 text-xs text-accent-text">
+                        <li
+                          key={t}
+                          className="rounded-full border border-border px-2.5 py-0.5 text-xs text-accent-text"
+                        >
                           {t}
                         </li>
                       ))}
@@ -98,8 +128,14 @@ export function ProjectModal({
                     <Dialog.Title className="text-2xl font-semibold tracking-tight sm:text-3xl">
                       {project.title}
                     </Dialog.Title>
-                    {project.period && <p className="mt-1 font-mono text-xs text-muted">{project.period}</p>}
-                    <Dialog.Description className="mt-4 text-muted">{project.longDescription}</Dialog.Description>
+                    {project.period && (
+                      <p className="mt-1 font-mono text-xs text-muted">
+                        {project.period}
+                      </p>
+                    )}
+                    <Dialog.Description className="mt-4 text-muted">
+                      {project.longDescription}
+                    </Dialog.Description>
 
                     {project.writeup && (
                       <>

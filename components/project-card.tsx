@@ -8,7 +8,9 @@ import { ProjectMedia } from "@/components/project-media";
 export function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Project, trigger: HTMLElement) => void }) {
   return (
     <article className="gradient-border group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface transition-all duration-[var(--duration)] hover:-translate-y-1 hover:shadow-[0_18px_48px_-24px_var(--glow)] active:translate-y-0 active:scale-[0.99]">
-      <ProjectMedia project={project} sizes="(min-width: 640px) 440px, 100vw" className="aspect-[16/10]" />
+      {!project.hideMedia && (
+        <ProjectMedia project={project} sizes="(min-width: 640px) 440px, 100vw" className="aspect-[16/10]" />
+      )}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-lg font-semibold leading-snug tracking-tight">
           <button
