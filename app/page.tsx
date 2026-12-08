@@ -3,6 +3,7 @@ import { sections, type SectionId } from "@/data/layout";
 import { Section } from "@/components/section";
 import { Hero } from "@/components/hero";
 import { FeaturedProject } from "@/components/featured-project";
+import { ProjectsSection } from "@/components/projects-section";
 
 function Placeholder({ id, label }: { id: string; label: string }) {
   return (
@@ -16,6 +17,7 @@ function Placeholder({ id, label }: { id: string; label: string }) {
 const registry: Partial<Record<SectionId, ComponentType>> = {
   about: Hero,
   featured: FeaturedProject,
+  projects: ProjectsSection,
 };
 
 export default function Home() {
