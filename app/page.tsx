@@ -1,16 +1,30 @@
+import type { ComponentType } from "react";
+import { sections, type SectionId } from "@/data/layout";
 import { Section } from "@/components/section";
-import { navItems } from "@/data/site";
+import { Hero } from "@/components/hero";
+import { FeaturedProject } from "@/components/featured-project";
 
-// Temporary stage-1 scaffold: each section is filled in by later stages.
+function Placeholder({ id, label }: { id: string; label: string }) {
+  return (
+    <Section id={id} title={label} eyebrow="Coming in a later stage">
+      <p className="text-muted">Content for this section arrives in a later stage.</p>
+    </Section>
+  );
+}
+
+// Map each section id to its component. Order comes from data/layout.ts.
+const registry: Partial<Record<SectionId, ComponentType>> = {
+  about: Hero,
+  featured: FeaturedProject,
+};
+
 export default function Home() {
   return (
     <>
-      {navItems.map((n) => (
-        <Section key={n.id} id={n.id} title={n.label} eyebrow="Placeholder">
-          <p className="text-muted">Content for this section arrives in a later stage.</p>
-          <div className="h-64" />
-        </Section>
-      ))}
+      {sections.map((s) => {
+        const C = registry[s.id];
+        return C ? <C key={s.id} /> : <Placeholder key={s.id} id={s.id} label={s.label} />;
+      })}
     </>
   );
 }

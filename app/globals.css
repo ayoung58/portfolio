@@ -2,6 +2,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ---------- DESIGN KNOBS: tweak sizes/spacing here, they apply site-wide ---------- */
+:root {
+  --content-width: 60rem; /* max content width (~960px) */
+  --nav-height: 4rem;
+  --section-y: 5rem; /* vertical padding of every section (mobile) */
+  --section-y-lg: 7rem; /* ...and from the sm breakpoint up */
+  --page-x: 1.25rem; /* horizontal page padding (mobile) */
+  --page-x-lg: 2rem;
+  --radius-card: 1.25rem;
+  --duration: 400ms; /* hover/transition speed for cards */
+}
+
 /* ---------- Theme tokens (light = :root, dark = .dark; dark is the default) ---------- */
 :root {
   --background: #fafaf8;
@@ -44,7 +56,7 @@
   --color-accent-text: var(--accent-text);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --container-content: 60rem; /* ~960px */
+  --container-content: var(--content-width);
 }
 
 @layer base {
@@ -53,7 +65,7 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* sticky nav offset */
+    scroll-padding-top: calc(var(--nav-height) + 1rem); /* sticky nav offset */
   }
   body {
     background: var(--background);
@@ -85,6 +97,21 @@
 }
 
 @layer utilities {
+  /* Shared page gutters and section rhythm, used by Section, Nav and Hero */
+  .page-x {
+    padding-inline: var(--page-x);
+  }
+  .section-y {
+    padding-block: var(--section-y);
+  }
+  @media (min-width: 40rem) {
+    .page-x {
+      padding-inline: var(--page-x-lg);
+    }
+    .section-y {
+      padding-block: var(--section-y-lg);
+    }
+  }
   /* Gradient used sparingly: text highlights only */
   .text-gradient {
     background-image: linear-gradient(90deg, var(--accent-from), var(--accent-to));

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { navItems, site } from "@/data/site";
+import { site } from "@/data/site";
+import { sections, navConfig } from "@/data/layout";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ function useActiveSection(ids: readonly string[]) {
   return active;
 }
 
-const ids = navItems.map((n) => n.id);
+const ids = sections.map((n) => n.id);
 
 export function Nav() {
   const active = useActiveSection(ids);
@@ -40,13 +41,13 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-content items-center justify-between px-5 sm:px-8">
+      <nav aria-label="Primary" className="page-x mx-auto flex h-[var(--nav-height)] max-w-content items-center justify-between">
         <a href="#about" className="text-sm font-semibold tracking-tight" onClick={() => setOpen(false)}>
           {site.name}
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {navItems.slice(1).map((item) => (
+        <ul className={cn("hidden items-center gap-1 md:flex", navConfig.linkAlign === "right" ? "ml-auto mr-3" : "ml-8")}>
+          {sections.filter((s) => s.desktopNav).map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
@@ -69,7 +70,7 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-1">
+        <div className={cn("flex items-center gap-1", navConfig.linkAlign === "left" && "ml-auto")}>
           <ThemeToggle />
           <Button
             variant="ghost"
@@ -95,8 +96,8 @@ export function Nav() {
             transition={{ duration: 0.3 }}
             className="border-t border-border/60 bg-background md:hidden"
           >
-            <ul className="mx-auto flex max-w-content flex-col px-5 py-3">
-              {navItems.map((item) => (
+            <ul className="mx-auto page-x flex max-w-content flex-col py-3">
+              {sections.filter((s) => s.mobileNav).map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}

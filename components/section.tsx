@@ -15,7 +15,7 @@ export function Section({ id, title, eyebrow, children, className }: Props) {
     <section
       id={id}
       aria-labelledby={title ? `${id}-heading` : undefined}
-      className={cn("mx-auto w-full max-w-content px-5 py-20 sm:px-8 sm:py-28", className)}
+      className={cn("page-x section-y mx-auto w-full max-w-content", className)}
     >
       {title && (
         <Reveal className="mb-10 sm:mb-14">
