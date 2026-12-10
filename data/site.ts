@@ -11,6 +11,7 @@ export const site = {
   intro:
     "I'm a third-year student at the University of British Columbia (expected May 2028). I like building things end to end, from backend pipelines and databases to AR apps and games.",
   email: "yalvin58@gmail.com",
+  copyrightYear: "2026",
   // Phone number intentionally omitted.
   links: {
     github: "https://github.com/ayoung58",

@@ -3,17 +3,29 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Nav } from "@/components/nav";
+import { Footer } from "@/components/footer";
 import { site } from "@/data/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
-// Full SEO (Open Graph, Twitter, icons) is finished in stage 5.
-export const metadata: Metadata = {
-  title: `${site.name} | CS and Statistics`,
-  description: site.description,
-};
+const title = `${site.name} | CS and Statistics student at UBC`;
 
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: site.name, url: site.links.github }],
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title,
+    description: site.description,
+    locale: "en_CA",
+  },
+  twitter: { card: "summary_large_image", title, description: site.description },
+};
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0b0d10" },
@@ -34,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <Nav />
           <main id="main">{children}</main>
+          <Footer />
         </Providers>
       </body>
     </html>
