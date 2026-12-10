@@ -36,6 +36,7 @@ export const experience: Experience[] = [
     kind: "technical",
     tech: ["C#", "SQL", "LINQ", "Agile", "Git", "Jira", "Confluence"],
     topics: ["Software"],
+    media: {src: "/images/Port-operations-and-logistics.jpg", alt: "Port vessels and logistics", type: "image", width: 1600, height: 900},
     bullets: [
       "Worked with clients to turn operational needs into user stories for logistics, vessel management and schedule planning software, within tight deadlines.",
       "Built new notification, alert and planning features using C#, LINQ, SQL and web development tools.",
@@ -68,6 +69,7 @@ export const experience: Experience[] = [
     kind: "technical",
     tech: ["SolidWorks", "Arduino"],
     topics: ["Games & AR"],
+    media: { type: "image", src: "/images/ConcreteToboggan.jpg", alt: "Light gun prototype for the UBC Concrete Toboggan team", width: 1600, height: 900 },
     bullets: [
       "Designed and 3D printed a Dune-themed light gun in SolidWorks, built around an Itsy Bitsy board and a DFRobot IR positioning camera.",
       "Integrated hardware and software in the Arduino IDE, enabling calibration and trigger key customization.",
@@ -82,6 +84,7 @@ export const experience: Experience[] = [
     kind: "non-technical",
     tech: ["WordPress", "HTML/CSS", "O2CM", "Excel"],
     topics: ["Leadership"],
+    media: { type: "image", src: "/images/ubc-gala-ball.png", alt: "UBC Gala Ball 2024", width: 900, height: 1600 },
     bullets: [
       "Directed a team of 30+ to run the UBC Gala Ball, one of Canada's largest ballroom dance competitions, with over 200 dancers from across the country.",
       "Secured more than $12,800 in sponsorships (cash and in-kind) and managed a large budget, doubling the previous year's profit to $4,000.",
@@ -97,6 +100,7 @@ export const experience: Experience[] = [
     kind: "technical",
     tech: ["Unity", "C#", "Git"],
     topics: ["Games & AR", "Leadership"],
+    media: { type: "image", src: "/images/GameDev.png", alt: "Thriller game screenshot" },
     bullets: [
       "Led a team of artists, programmers, sound designers and writers to build a 2.5D pixel psychological-thriller game using agile methods.",
       "Mapped out mechanics and concepts with UML diagrams and game design documents.",
@@ -109,6 +113,7 @@ export const experience: Experience[] = [
     title: "Student Library Assistant",
     dates: "Oct 2021 - Aug 2024",
     kind: "non-technical",
+    media: { type: "image", src: "/images/koerner.jpg", alt: "Library books and shelves", width: 1600, height: 900 },
     topics: [], // only shown under "All"
     bullets: [
       "Helped patrons find materials and services, providing high-quality customer service.",

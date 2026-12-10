@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import type { Project } from "@/data/types";
-import { ProjectMedia } from "@/components/project-media";
+import { ProjectMedia, projectShowsMedia } from "@/components/project-media";
 import { ProjectLinks } from "@/components/project-links";
 import { TagList } from "@/components/tag-list";
 import { Button } from "@/components/ui/button";
@@ -89,27 +89,25 @@ export function ProjectModal({
                     </Button>
                   </Dialog.Close>
 
-                  {!project.hideMedia && (
+                  {projectShowsMedia(project) && (
                     <div className="space-y-px">
-                      {(project.images.length ? project.images : [null]).map(
-                        (img, i) => (
-                          <ProjectMedia
-                            key={img?.src ?? "placeholder"}
-                            project={{ ...project, images: img ? [img] : [] }}
-                            priority={i === 0}
-                            sizes="(min-width: 768px) 768px, 100vw"
-                            className="aspect-[16/9] sm:aspect-[2/1]"
-                          />
-                        ),
-                      )}
+                      {project.images.map((img, i) => (
+                        <ProjectMedia
+                          key={img.src}
+                          project={{ ...project, images: [img] }}
+                          priority={i === 0}
+                          sizes="(min-width: 768px) 768px, 100vw"
+                          className="aspect-[16/9] sm:aspect-[2/1]"
+                        />
+                      ))}
                     </div>
                   )}
 
                   <div
                     className={
-                      project.hideMedia
-                        ? "p-6 pt-14 sm:p-9 sm:pt-14"
-                        : "p-6 sm:p-9"
+                      projectShowsMedia(project)
+                        ? "p-6 sm:p-9"
+                        : "p-6 pt-14 sm:p-9 sm:pt-14"
                     }
                   >
                     <ul

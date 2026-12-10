@@ -3,6 +3,9 @@ import { Github } from "@/components/icons";
 import type { Project } from "@/data/types";
 import { Button } from "@/components/ui/button";
 
+const DEFAULT_DEMO_LABEL = "Live demo";
+const DEFAULT_GITHUB_LABEL = "GitHub";
+
 /** Renders only the links that exist. */
 export function ProjectLinks({ links }: { links: Project["links"] }) {
   if (!links.demo && !links.github) return null;
@@ -11,14 +14,14 @@ export function ProjectLinks({ links }: { links: Project["links"] }) {
       {links.demo && (
         <Button asChild variant="primary" size="sm">
           <a href={links.demo} target="_blank" rel="noopener noreferrer">
-            <ExternalLink /> Live demo
+            <ExternalLink /> {links.demoLabel ?? DEFAULT_DEMO_LABEL}
           </a>
         </Button>
       )}
       {links.github && (
         <Button asChild variant="outline" size="sm">
           <a href={links.github} target="_blank" rel="noopener noreferrer">
-            <Github /> GitHub
+            <Github /> {links.githubLabel ?? DEFAULT_GITHUB_LABEL}
           </a>
         </Button>
       )}

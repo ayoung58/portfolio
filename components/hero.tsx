@@ -52,7 +52,8 @@ export function Hero() {
           {site.name}
         </motion.h1>
         <motion.p {...item(2)} className="mt-6 max-w-2xl text-xl leading-relaxed text-foreground sm:text-2xl">
-          {site.taglineLead} <span className="text-gradient">{site.taglineHighlight}</span>
+          {site.taglineLead}
+          <span className="text-gradient mt-1 block">{site.taglineHighlight}</span>
         </motion.p>
         <motion.p {...item(3)} className="mt-5 max-w-xl text-base text-muted sm:text-lg">
           {site.intro}
@@ -69,11 +70,12 @@ export function Hero() {
               <Linkedin /> LinkedIn
             </a>
           </Button>
-          <Button asChild variant="outline">
+          {/* Not including the resume button for now */}
+          {/* <Button asChild variant="outline">
             <a href={site.links.resume} target="_blank" rel="noopener noreferrer">
               <FileText /> Resume (PDF)
             </a>
-          </Button>
+          </Button> */}
         </motion.div>
 
         <motion.a

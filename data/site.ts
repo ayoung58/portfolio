@@ -5,11 +5,11 @@ export const site = {
   url: "https://TODO-your-domain.vercel.app", // TODO: replace with your deployed URL
   // Hero shows taglineLead plain + taglineHighlight with the gradient.
   taglineLead: "CS and Statistics student at UBC building",
-  taglineHighlight: "software, data and secure systems",
+  taglineHighlight: "software, data, and secure systems",
   description:
     "Alvin Young is a CS and Statistics student at UBC. Software, data and security projects, co-op experience and certifications.",
   intro:
-    "I'm a third-year student at the University of British Columbia (expected May 2028). I like building things end to end, from backend pipelines and databases to AR apps and games.",
+    "I'm a fourth-year student at the University of British Columbia (expected graduation in May 2028). I like building software (from AR apps to web applications), exploring data and security, and learning all sorts of new things!",
   email: "yalvin58@gmail.com",
   copyrightYear: "2026",
   // Phone number intentionally omitted.

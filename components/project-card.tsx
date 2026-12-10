@@ -1,20 +1,23 @@
 import type { Project } from "@/data/types";
-import { ProjectMedia } from "@/components/project-media";
+import { ProjectMedia, projectShowsMedia } from "@/components/project-media";
+import { cn } from "@/lib/utils";
 
 /**
  * Card with a "stretched button": the title is the real, focusable button and its
  * ::after covers the whole card, so the entire card is clickable without invalid nested markup.
+ * Projects with no image are text only: title, summary, and skills.
  */
 export function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Project, trigger: HTMLElement) => void }) {
+  const showMedia = projectShowsMedia(project);
   return (
     <article
       id={`project-${project.id}`}
       className="gradient-border group relative flex h-full scroll-mt-6 flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface transition-all duration-[var(--duration)] hover:-translate-y-1 hover:shadow-[0_18px_48px_-24px_var(--glow)] active:translate-y-0 active:scale-[0.99]"
     >
-      {!project.hideMedia && (
+      {showMedia && (
         <ProjectMedia project={project} sizes="(min-width: 640px) 440px, 100vw" className="aspect-[16/10]" />
       )}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div className={cn("flex flex-1 flex-col", showMedia ? "p-5 sm:p-6" : "p-4 sm:p-5")}>
         <h3 className="text-lg font-semibold leading-snug tracking-tight">
           <button
             type="button"

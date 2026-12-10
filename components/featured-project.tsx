@@ -1,7 +1,7 @@
 import { featuredProject as p } from "@/data/projects";
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
-import { ProjectMedia } from "@/components/project-media";
+import { ProjectMedia, projectShowsMedia } from "@/components/project-media";
 import { ProjectLinks } from "@/components/project-links";
 import { TagList } from "@/components/tag-list";
 
@@ -10,7 +10,7 @@ export function FeaturedProject() {
     <Section id="featured" title="Featured project" eyebrow="Spotlight">
       <Reveal>
         <article className="gradient-border group overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface transition-all duration-[var(--duration)] hover:-translate-y-1 hover:shadow-[0_20px_60px_-24px_var(--glow)]">
-          {!p.hideMedia && <ProjectMedia project={p} className="aspect-[16/9] sm:aspect-[21/9]" />}
+          {projectShowsMedia(p) && <ProjectMedia project={p} className="aspect-[16/9] sm:aspect-[21/9]" />}
 
           <div className="p-6 sm:p-9">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
