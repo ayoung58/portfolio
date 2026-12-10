@@ -1,5 +1,16 @@
 // Edit roles here. Newest first = top of the timeline.
 // Keep bullets high level (no proprietary details). 2-4 bullets per role.
+//
+// MEDIA (shown opposite the description; leave out to show a "TODO" placeholder):
+//   { type: "image", src: "/experience/foo.jpg", alt: "...", width: 1600, height: 900 }
+//     width/height = the image's real pixel size (only the ratio matters). The image is never cropped.
+//   { type: "video", youtubeId: "BUI5b2EsrSE", title: "..." }
+//   `mediaSize` (optional, 30-100) = max width of the media as a % of its column. Default: 100.
+import type { Topic } from "./topics";
+
+export type ExperienceMedia =
+  | { type: "image"; src: string; alt: string; width?: number; height?: number }
+  | { type: "video"; youtubeId: string; title: string };
 
 export type Experience = {
   id: string;
@@ -10,6 +21,9 @@ export type Experience = {
   kind: "technical" | "non-technical"; // controls the small label on each entry
   bullets: string[];
   tech?: string[];
+  topics: Topic[]; // used by the site-wide filter
+  media?: ExperienceMedia;
+  mediaSize?: number;
 };
 
 export const experience: Experience[] = [
@@ -21,6 +35,7 @@ export const experience: Experience[] = [
     dates: "Sep 2025 - Apr 2026",
     kind: "technical",
     tech: ["C#", "SQL", "LINQ", "Agile", "Git", "Jira", "Confluence"],
+    topics: ["Software"],
     bullets: [
       "Worked with clients to turn operational needs into user stories for logistics, vessel management and schedule planning software, within tight deadlines.",
       "Built new notification, alert and planning features using C#, LINQ, SQL and web development tools.",
@@ -36,6 +51,8 @@ export const experience: Experience[] = [
     dates: "May 2025 - Present",
     kind: "technical",
     tech: ["SwiftUI", "Apple Vision Pro", "ARKit", "RealityKit", "REST APIs", "AWS", "Git"],
+    topics: ["Software", "Games & AR", "Leadership"],
+    media: { type: "video", youtubeId: "BUI5b2EsrSE", title: "AR-A-SOP Reel 2025" },
     bullets: [
       "Worked with researchers, designers and developers on AR-A-SOP, an augmented reality and computer vision MVP that guides users through replacing a Martin T75 sliding table saw.",
       "Used REST APIs, AWS and JSON to save and retrieve AR data, instructions and tutorial videos across Apple Vision Pro and a custom web app, making it over 100% more efficient to add new machines and cutting project load times by 95%.",
@@ -50,6 +67,7 @@ export const experience: Experience[] = [
     dates: "Sep 2024 - Present",
     kind: "technical",
     tech: ["SolidWorks", "Arduino"],
+    topics: ["Games & AR"],
     bullets: [
       "Designed and 3D printed a Dune-themed light gun in SolidWorks, built around an Itsy Bitsy board and a DFRobot IR positioning camera.",
       "Integrated hardware and software in the Arduino IDE, enabling calibration and trigger key customization.",
@@ -63,6 +81,7 @@ export const experience: Experience[] = [
     dates: "Mar 2024 - Apr 2025",
     kind: "non-technical",
     tech: ["WordPress", "HTML/CSS", "O2CM", "Excel"],
+    topics: ["Leadership"],
     bullets: [
       "Directed a team of 30+ to run the UBC Gala Ball, one of Canada's largest ballroom dance competitions, with over 200 dancers from across the country.",
       "Secured more than $12,800 in sponsorships (cash and in-kind) and managed a large budget, doubling the previous year's profit to $4,000.",
@@ -77,6 +96,7 @@ export const experience: Experience[] = [
     dates: "Nov 2023 - Feb 2024",
     kind: "technical",
     tech: ["Unity", "C#", "Git"],
+    topics: ["Games & AR", "Leadership"],
     bullets: [
       "Led a team of artists, programmers, sound designers and writers to build a 2.5D pixel psychological-thriller game using agile methods.",
       "Mapped out mechanics and concepts with UML diagrams and game design documents.",
@@ -89,6 +109,7 @@ export const experience: Experience[] = [
     title: "Student Library Assistant",
     dates: "Oct 2021 - Aug 2024",
     kind: "non-technical",
+    topics: [], // only shown under "All"
     bullets: [
       "Helped patrons find materials and services, providing high-quality customer service.",
       "Handled administration and book circulation using library technology.",

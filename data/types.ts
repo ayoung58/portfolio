@@ -1,4 +1,7 @@
-export type ProjectTag = "Software" | "Data & ML" | "Security" | "Games & AR";
+import type { Topic } from "./topics";
+
+// Kept as an alias so existing project data keeps working.
+export type ProjectTag = Topic;
 
 export type ProjectImage = { src: string; alt: string };
 

@@ -1,9 +1,7 @@
 // Edit projects here. Exactly one project should have `featured: true`.
 // Images: drop files in /public/projects/<id>/ and list them in `images`.
 // Links: omit `demo` / `github` and the buttons disappear automatically.
-import type { Project, ProjectTag } from "./types";
-
-export const projectFilters: ("All" | ProjectTag)[] = ["All", "Software", "Data & ML", "Security", "Games & AR"];
+import type { Project } from "./types";
 
 export const projects: Project[] = [
   {

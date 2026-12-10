@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
-import { Nav } from "@/components/nav";
+import { AppShell } from "@/components/app-shell";
 import { Footer } from "@/components/footer";
 import { site } from "@/data/site";
 
@@ -44,9 +44,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>
-          <Nav />
-          <main id="main">{children}</main>
-          <Footer />
+          <AppShell>
+            <main id="main">{children}</main>
+            <Footer />
+          </AppShell>
         </Providers>
       </body>
     </html>

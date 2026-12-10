@@ -1,37 +1,7 @@
-import { Headset, Network, ShieldCheck } from "lucide-react";
 import { skillGroups } from "@/data/skills";
-import { certifications, type Certification } from "@/data/certifications";
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
-
-const icons = { shield: ShieldCheck, network: Network, support: Headset } as const;
-
-function CertBadge({ cert }: { cert: Certification }) {
-  const Icon = icons[cert.icon];
-  const body = (
-    <>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-surface-2 text-accent-text transition-colors duration-300 group-hover:border-accent-to">
-        <Icon className="size-5" aria-hidden />
-      </span>
-      <span className="min-w-0">
-        <span className="block font-semibold leading-snug">
-          {cert.issuer} {cert.name}
-        </span>
-        <span className="block font-mono text-xs text-muted">{cert.date}</span>
-        {cert.note && <span className="mt-1 block text-sm text-muted">{cert.note}</span>}
-      </span>
-    </>
-  );
-  const cls =
-    "gradient-border group relative flex h-full items-start gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-4 transition-all duration-[var(--duration)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-20px_var(--glow)]";
-  return cert.url ? (
-    <a href={cert.url} target="_blank" rel="noopener noreferrer" className={cls}>
-      {body}
-    </a>
-  ) : (
-    <div className={cls}>{body}</div>
-  );
-}
+import { CertificationsBlock } from "@/components/certifications-block";
 
 export function SkillsSection() {
   return (
@@ -54,16 +24,7 @@ export function SkillsSection() {
         ))}
       </div>
 
-      <Reveal className="mt-14">
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">Certifications</h3>
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {certifications.map((c) => (
-            <li key={c.id}>
-              <CertBadge cert={c} />
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+      <CertificationsBlock />
     </Section>
   );
 }

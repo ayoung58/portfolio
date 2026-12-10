@@ -5,13 +5,22 @@
 /* ---------- DESIGN KNOBS: tweak sizes/spacing here, they apply site-wide ---------- */
 :root {
   --content-width: 60rem; /* max content width (~960px) */
-  --nav-height: 4rem;
+  --nav-height: 0rem; /* no top bar any more (navigation lives in the sidebar) */
+  --exp-media-max-height: 26rem; /* tallest an experience image/video may get */
+  --exp-media-width: 100%; /* default max width of experience media (of its column) */
   --section-y: 5rem; /* vertical padding of every section (mobile) */
   --section-y-lg: 7rem; /* ...and from the sm breakpoint up */
   --page-x: 1.25rem; /* horizontal page padding (mobile) */
   --page-x-lg: 2rem;
   --radius-card: 1.25rem;
   --duration: 400ms; /* hover/transition speed for cards */
+  --sidebar-w-collapsed: 3.5rem;
+  --sidebar-w-expanded: 20rem; /* lg laptop */
+}
+@media (min-width: 80rem) {
+  :root {
+    --sidebar-w-expanded: 24rem; /* xl: wider category list */
+  }
 }
 
 /* ---------- Theme tokens (light = :root, dark = .dark; dark is the default) ---------- */
@@ -65,7 +74,7 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--nav-height) + 1rem); /* sticky nav offset */
+    scroll-padding-top: 1.25rem; /* anchor jump offset (sidebar is on the left) */
   }
   body {
     background: var(--background);
@@ -73,6 +82,18 @@
     font-family: var(--font-sans);
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+  }
+  /* Make every clickable thing look clickable */
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
