@@ -2,7 +2,13 @@
 
 export const site = {
   name: "Alvin Young",
-  url: "https://TODO-your-domain.vercel.app", // TODO: replace with your deployed URL
+  /** Used only if NEXT_PUBLIC_SITE_URL is not set (see DEPLOY.md). Prefer the env var on Vercel. */
+  url: "https://alvin-young.vercel.app",
+  // Hero photo: add the file under public/profile/ (see public/profile/README.txt).
+  portrait: {
+    src: "/profile/alvin.jpg",
+    alt: "Portrait of Alvin Young",
+  },
   // Hero shows taglineLead plain + taglineHighlight with the gradient.
   taglineLead: "CS and Statistics student at UBC building",
   taglineHighlight: "software, data, and secure systems",

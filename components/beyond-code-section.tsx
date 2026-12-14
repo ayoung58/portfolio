@@ -19,9 +19,10 @@ export function BeyondCodeSection() {
         </ul>
       </Reveal>
 
-      <Reveal className="mt-12">
+      {/* Add this back if I want to show photos */}
+      {/* <Reveal className="mt-12">
         <PhotoCarousel />
-      </Reveal>
+      </Reveal> */}
 
       <Reveal className="mt-10">
         {youtube.url ? (

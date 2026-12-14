@@ -1,17 +1,17 @@
 "use client";
 
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { site } from "@/data/site";
 import { heroConfig } from "@/data/layout";
 import { Github, Linkedin } from "@/components/icons";
+import { HeroPortrait } from "@/components/hero-portrait";
 import { Button } from "@/components/ui/button";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const reduce = useReducedMotion();
-  // Glow position as % of the hero box; springs make it feel soft, not twitchy.
   const x = useSpring(useMotionValue(50), { stiffness: 80, damping: 20 });
   const y = useSpring(useMotionValue(35), { stiffness: 80, damping: 20 });
   const glow = useMotionTemplate`radial-gradient(520px circle at ${x}% ${y}%, var(--glow), transparent 70%)`;
@@ -41,58 +41,60 @@ export function Hero() {
       )}
 
       <div className="page-x relative mx-auto w-full max-w-content py-16">
-        <motion.p {...item(0)} className="mb-5 font-mono text-xs uppercase tracking-widest text-accent-text">
-          Hi, I&apos;m
-        </motion.p>
-        <motion.h1
-          id="hero-heading"
-          {...item(1)}
-          className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
-        >
-          {site.name}
-        </motion.h1>
-        <motion.p {...item(2)} className="mt-6 max-w-2xl text-xl leading-relaxed text-foreground sm:text-2xl">
-          {site.taglineLead}
-          <span className="text-gradient mt-1 block">{site.taglineHighlight}</span>
-        </motion.p>
-        <motion.p {...item(3)} className="mt-5 max-w-xl text-base text-muted sm:text-lg">
-          {site.intro}
-        </motion.p>
+        <div className="flex flex-col gap-10 sm:gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-14">
+          <div className="min-w-0 flex-1">
+            <motion.p {...item(0)} className="mb-5 font-mono text-xs uppercase tracking-widest text-accent-text">
+              Hi, I&apos;m
+            </motion.p>
+            <motion.h1
+              id="hero-heading"
+              {...item(1)}
+              className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
+            >
+              {site.name}
+            </motion.h1>
+            <motion.p {...item(2)} className="mt-6 max-w-2xl text-xl leading-relaxed text-foreground sm:text-2xl">
+              {site.taglineLead}
+              <span className="text-gradient mt-1 block">{site.taglineHighlight}</span>
+            </motion.p>
+            <motion.p {...item(3)} className="mt-5 max-w-xl text-base text-muted sm:text-lg">
+              {site.intro}
+            </motion.p>
 
-        <motion.div {...item(4)} className="mt-9 flex flex-wrap gap-3">
-          <Button asChild variant="primary">
-            <a href={site.links.github} target="_blank" rel="noopener noreferrer">
-              <Github /> GitHub
-            </a>
-          </Button>
-          <Button asChild variant="outline">
-            <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
-              <Linkedin /> LinkedIn
-            </a>
-          </Button>
-          {/* Not including the resume button for now */}
-          {/* <Button asChild variant="outline">
-            <a href={site.links.resume} target="_blank" rel="noopener noreferrer">
-              <FileText /> Resume (PDF)
-            </a>
-          </Button> */}
-        </motion.div>
+            <motion.div {...item(4)} className="mt-9 flex flex-wrap gap-3">
+              <Button asChild variant="primary">
+                <a href={site.links.github} target="_blank" rel="noopener noreferrer">
+                  <Github /> GitHub
+                </a>
+              </Button>
+              <Button asChild variant="outline">
+                <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+                  <Linkedin /> LinkedIn
+                </a>
+              </Button>
+            </motion.div>
 
-        <motion.a
-          {...item(6)}
-          href="#featured"
-          aria-label="Scroll to featured project"
-          className="mt-16 inline-flex items-center gap-2 text-sm text-muted transition-colors duration-300 hover:text-foreground"
-        >
-          Scroll
-          <motion.span
-            aria-hidden
-            animate={reduce ? undefined : { y: [0, 5, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ArrowDown className="size-4" />
-          </motion.span>
-        </motion.a>
+            <motion.a
+              {...item(5)}
+              href="#featured"
+              aria-label="Scroll to featured project"
+              className="mt-16 inline-flex items-center gap-2 text-sm text-muted transition-colors duration-300 hover:text-foreground"
+            >
+              Scroll
+              <motion.span
+                aria-hidden
+                animate={reduce ? undefined : { y: [0, 5, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <ArrowDown className="size-4" />
+              </motion.span>
+            </motion.a>
+          </div>
+
+          <motion.div {...item(1)} className="mx-auto lg:mx-0 lg:order-last">
+            <HeroPortrait className="size-48 sm:size-56 lg:size-64" />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

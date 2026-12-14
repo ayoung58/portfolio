@@ -5,6 +5,7 @@ import { Providers } from "@/components/providers";
 import { AppShell } from "@/components/app-shell";
 import { Footer } from "@/components/footer";
 import { site } from "@/data/site";
+import { getSiteUrl } from "@/lib/site-url";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
@@ -12,7 +13,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const title = `${site.name} | CS and Statistics student at UBC`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(getSiteUrl()),
   title: { default: title, template: `%s | ${site.name}` },
   description: site.description,
   authors: [{ name: site.name, url: site.links.github }],
