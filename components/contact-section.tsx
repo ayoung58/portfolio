@@ -10,7 +10,7 @@ export function ContactSection() {
     <Section id="contact" title="Get in touch" eyebrow="Contact">
       <Reveal>
         <p className="max-w-xl text-lg text-muted">
-          I&apos;m looking for internship opportunities. Email is the quickest way to reach me.
+          Whether it&apos;s about an opportunity or just to chat, I&apos;d love to talk with you! Feel free to reach out via email or connect with me on LinkedIn.
         </p>
         <p className="mt-6">
           <a
