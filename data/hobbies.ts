@@ -3,6 +3,7 @@ export type Hobby = { id: string; name: string; blurb?: string };
 export type HobbyPhoto = { src: string; alt: string; caption?: string };
 
 export const hobbies: Hobby[] = [
+  { id: "languages", name: "Languages", blurb: "Fluent in both English and Mandarin (and a touch of French)." },
   { id: "tennis", name: "Tennis", blurb: "Certificed TPA instructor and recreational player." },
   { id: "ballroom", name: "Ballroom dance", blurb: "Competitive dancer and previous Gala Ball organizer for the UBC Dance Club." },
   { id: "running", name: "Running", blurb: "Half marathon at the Great Trek 2026 in 1:43:30, top third of the M20-29 division." },
